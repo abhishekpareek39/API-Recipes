@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .container{
+            max-width: 1250px;
+            padding: 20px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+        .card{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <div class="container"></div>
+
+    <script>
+        const container = document.querySelector('.container');
+        
+        async function createCard(){
+            const response = await fetch("https://dummyjson.com/recipes");
+            const data = await response.json();
+            
+            for(const recipe of data.recipes){
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.innerHTML = `
+                <img src="${recipe.image}" alt="">
+            <div class="done">
+                <h4> ${recipe.name} </h4>
+                <p> ${recipe.cuisine} </p>
+            </div>`;
+
+            container.appendChild(card); 
+                
+            }
+
+        }
+
+        createCard()
+
+       
+    </script>
+    
+</body>
+</html>
